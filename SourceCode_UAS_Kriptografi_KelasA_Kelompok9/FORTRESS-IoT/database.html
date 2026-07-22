@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database — FORTRESS IoT</title>
+  <meta name="description" content="Database viewer FORTRESS IoT: browse encrypted sensor records dari IndexedDB dengan toggle view terenkripsi/terdekripsi." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="sidebar-logo-text">
+        <span class="sidebar-logo-name">FORTRESS</span>
+        <span class="sidebar-logo-sub">IoT Security Platform</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigasi Utama</div>
+      <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a href="monitor.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Monitor Sensor</a>
+      <a href="encryption.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Lab Enkripsi</a>
+      <a href="database.html" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>Database</a>
+      <div class="nav-section-label" style="margin-top:var(--space-4)">Keamanan</div>
+      <a href="alerts.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>Alerts & Log</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user-btn">
+        <div class="user-avatar" id="sidebar-user-avatar">AD</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Admin</div>
+          <div class="user-role" id="sidebar-user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h2>Database Terenkripsi</h2>
+        <span>IndexedDB — sensor_readings store</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-time" id="topbar-clock">--:--:--</div>
+        <button class="btn btn-accent btn-sm" id="btn-export">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </button>
+        <button class="btn btn-danger btn-sm" id="btn-clear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+          Clear DB
+        </button>
+        <button class="btn btn-outline btn-sm" id="logout-btn">Keluar</button>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          IndexedDB Storage
+        </div>
+        <h1>Database Record Sensor</h1>
+        <p>Semua data tersimpan dalam kondisi terenkripsi. Gunakan tombol toggle untuk melihat data asli (memerlukan private key).</p>
+      </div>
+
+      <!-- DB Stats -->
+      <div class="grid-4" style="margin-bottom:var(--space-8);">
+        <div class="card stat-card primary">
+          <div class="stat-icon primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Total Records</div>
+            <div class="stat-value primary" id="db-total">0</div>
+            <div class="stat-change up">sensor_readings</div>
+          </div>
+        </div>
+        <div class="card stat-card secondary">
+          <div class="stat-icon secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Total Bytes Terenkripsi</div>
+            <div class="stat-value secondary" id="db-bytes">0 B</div>
+            <div class="stat-change up">AES-256-GCM</div>
+          </div>
+        </div>
+        <div class="card stat-card danger">
+          <div class="stat-icon danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Anomali Tersimpan</div>
+            <div class="stat-value danger" id="db-anomalies">0</div>
+            <div class="stat-change">records</div>
+          </div>
+        </div>
+        <div class="card stat-card accent">
+          <div class="stat-icon accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Log Keamanan</div>
+            <div class="stat-value accent" id="db-logs">0</div>
+            <div class="stat-change up">events</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Database Schema -->
+      <div class="card" style="margin-bottom:var(--space-6);">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+            Skema Database — sensor_readings
+          </div>
+          <span class="badge badge-info">IndexedDB v1</span>
+        </div>
+        <div class="card-body">
+          <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:var(--space-3);">
+            <div class="key-info-item"><span class="key-info-label">id</span><span class="key-info-value">AutoIncrement (PK)</span></div>
+            <div class="key-info-item"><span class="key-info-label">sensor_id</span><span class="key-info-value">String (Indexed)</span></div>
+            <div class="key-info-item"><span class="key-info-label">timestamp</span><span class="key-info-value">ISO8601 (Indexed)</span></div>
+            <div class="key-info-item"><span class="key-info-label">encrypted_payload</span><span class="key-info-value">Uint8Array (AES)</span></div>
+            <div class="key-info-item"><span class="key-info-label">encrypted_key</span><span class="key-info-value">Uint8Array (RSA)</span></div>
+            <div class="key-info-item"><span class="key-info-label">iv</span><span class="key-info-value">Uint8Array (96-bit)</span></div>
+            <div class="key-info-item"><span class="key-info-label">sha256_hash</span><span class="key-info-value">Hex String</span></div>
+            <div class="key-info-item"><span class="key-info-label">status</span><span class="key-info-value">normal/warning/critical</span></div>
+            <div class="key-info-item"><span class="key-info-label">packet_size</span><span class="key-info-value">Number (bytes)</span></div>
+            <div class="key-info-item"><span class="key-info-label">algorithm</span><span class="key-info-value">String</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Records Table -->
+      <div class="card">
+        <div class="db-toolbar">
+          <div class="db-search">
+            <svg class="db-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="db-search-input" class="input-field" placeholder="Cari sensor ID, status, packet ID..." />
+          </div>
+          <select id="db-filter-status" class="input-field" style="width:auto; min-width:130px;">
+            <option value="">Semua Status</option>
+            <option value="normal">Normal</option>
+            <option value="warning">Warning</option>
+            <option value="critical">Critical</option>
+          </select>
+          <div style="display:flex; align-items:center; gap:var(--space-2);">
+            <label class="toggle-switch">
+              <input type="checkbox" id="show-decrypted-toggle" />
+              <span class="toggle-slider"></span>
+            </label>
+            <span style="font-size:0.8rem; color:var(--text-secondary);">Tampilkan Nilai</span>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-refresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+            Refresh
+          </button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Sensor</th>
+                <th>Timestamp</th>
+                <th>Nilai</th>
+                <th>Payload (Encrypted)</th>
+                <th>IV</th>
+                <th>SHA-256</th>
+                <th>Status</th>
+                <th>Size</th>
+                <th>Packet ID</th>
+              </tr>
+            </thead>
+            <tbody id="db-table-body">
+              <tr>
+                <td colspan="10" style="text-align:center; color:var(--text-muted); padding:var(--space-10);">
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:var(--space-3);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48" style="color:var(--text-muted); opacity:0.4;"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                    Memuat records dari IndexedDB...
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="padding:var(--space-4) var(--space-6); border-top:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.78rem; color:var(--text-muted);" id="db-count-label">Menampilkan 0 records</span>
+          <div style="display:flex; gap:var(--space-2);">
+            <button class="btn btn-outline btn-sm" id="btn-prev" disabled>← Prev</button>
+            <span style="font-size:0.78rem; color:var(--text-muted); padding:var(--space-2) var(--space-3); display:flex; align-items:center;" id="db-page-label">Hal. 1</span>
+            <button class="btn btn-outline btn-sm" id="btn-next">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/crypto.js"></script>
+<script src="js/sensors.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/realtime.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+(async function() {
+  if (!FortressAuth.requireAuth()) return;
+  FortressDashboard.initSidebar();
+  FortressDashboard.initClock();
+
+  document.getElementById('logout-btn').addEventListener('click', () => FortressAuth.logout());
+  document.getElementById('sidebar-user-btn').addEventListener('click', () => FortressAuth.logout());
+
+  let allRecords = [];
+  let filteredRecords = [];
+  let currentPage = 1;
+  const pageSize = 20;
+  let showDecrypted = false;
+
+  async function loadStats() {
+    const stats = await FortressDB.getStats();
+    document.getElementById('db-total').textContent = stats.totalReadings.toLocaleString();
+    document.getElementById('db-logs').textContent = stats.totalLogs.toLocaleString();
+    document.getElementById('db-anomalies').textContent = stats.anomalies.toLocaleString();
+    const bytes = stats.encryptedBytes;
+    document.getElementById('db-bytes').textContent = bytes > 1024*1024 ? (bytes/1024/1024).toFixed(1)+' MB' : bytes > 1024 ? (bytes/1024).toFixed(1)+' KB' : bytes+' B';
+  }
+
+  async function loadRecords() {
+    allRecords = await FortressDB.getAllSensorReadings(500);
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const search = document.getElementById('db-search-input').value.toLowerCase();
+    const status = document.getElementById('db-filter-status').value;
+    filteredRecords = allRecords.filter(r => {
+      const matchSearch = !search || r.sensor_id?.toLowerCase().includes(search) || r.status?.includes(search) || r.packet_id?.toLowerCase().includes(search);
+      const matchStatus = !status || r.status === status;
+      return matchSearch && matchStatus;
+    });
+    currentPage = 1;
+    renderTable();
+  }
+
+  function renderTable() {
+    const start = (currentPage - 1) * pageSize;
+    const page = filteredRecords.slice(start, start + pageSize);
+    const totalPages = Math.ceil(filteredRecords.length / pageSize);
+
+    document.getElementById('db-count-label').textContent = `Menampilkan ${start+1}–${Math.min(start+pageSize, filteredRecords.length)} dari ${filteredRecords.length} records`;
+    document.getElementById('db-page-label').textContent = `Hal. ${currentPage} / ${totalPages || 1}`;
+    document.getElementById('btn-prev').disabled = currentPage <= 1;
+    document.getElementById('btn-next').disabled = currentPage >= totalPages;
+
+    if (!page.length) {
+      document.getElementById('db-table-body').innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:var(--space-8);">Tidak ada records ditemukan.</td></tr>`;
+      return;
+    }
+
+    const rows = page.map(r => {
+      const encPayload = Array.isArray(r.encrypted_payload) ? new Uint8Array(r.encrypted_payload) : new Uint8Array();
+      const payloadHex = FortressCrypto.bufferToHex(encPayload).substring(0, 24) + '...';
+      const ivArr = Array.isArray(r.iv) ? new Uint8Array(r.iv) : new Uint8Array(12);
+      const ivHex = FortressCrypto.bufferToHex(ivArr).substring(0, 12) + '...';
+      const hashShort = r.sha256_hash ? r.sha256_hash.substring(0, 16) + '...' : '—';
+      const ts = r.timestamp ? new Date(r.timestamp).toLocaleString('id-ID') : '—';
+      const statusBadge = FortressDashboard.statusBadge(r.status || 'normal');
+      const valueDisplay = showDecrypted
+        ? `<span class="font-mono" style="color:var(--accent);">${r.raw_value?.toFixed(3) || '—'} ${r.unit || ''}</span>`
+        : `<span class="payload-cell">🔒 ${payloadHex}</span>`;
+
+      return `<tr>
+        <td class="font-mono" style="color:var(--text-muted); font-size:0.72rem;">${r.id}</td>
+        <td><span class="badge badge-info">${r.sensor_id}</span></td>
+        <td style="color:var(--text-muted); font-size:0.75rem; white-space:nowrap;">${ts}</td>
+        <td>${valueDisplay}</td>
+        <td><span class="payload-cell" title="${FortressCrypto.bufferToHex(encPayload)}">${payloadHex}</span></td>
+        <td class="font-mono" style="color:var(--warning); font-size:0.72rem;">${ivHex}</td>
+        <td class="font-mono" style="color:var(--accent); font-size:0.72rem;">${hashShort}</td>
+        <td>${statusBadge}</td>
+        <td class="font-mono" style="font-size:0.72rem; color:var(--text-muted);">${r.packet_size || '—'} B</td>
+        <td class="font-mono" style="font-size:0.72rem;">${r.packet_id || '—'}</td>
+      </tr>`;
+    });
+
+    document.getElementById('db-table-body').innerHTML = rows.join('');
+  }
+
+  // Event listeners
+  document.getElementById('db-search-input').addEventListener('input', applyFilters);
+  document.getElementById('db-filter-status').addEventListener('change', applyFilters);
+  document.getElementById('show-decrypted-toggle').addEventListener('change', (e) => {
+    showDecrypted = e.target.checked;
+    renderTable();
+  });
+  document.getElementById('btn-refresh').addEventListener('click', async () => {
+    await loadStats();
+    await loadRecords();
+    FortressDashboard.showToast('Database diperbarui', 'info');
+  });
+  document.getElementById('btn-prev').addEventListener('click', () => { currentPage--; renderTable(); });
+  document.getElementById('btn-next').addEventListener('click', () => { currentPage++; renderTable(); });
+  document.getElementById('btn-export').addEventListener('click', async () => {
+    await FortressDB.exportReadingsCSV();
+    FortressDashboard.showToast('CSV berhasil diexport', 'success');
+  });
+  document.getElementById('btn-clear').addEventListener('click', async () => {
+    if (confirm('Hapus semua records dari database? Tindakan ini tidak dapat dibatalkan.')) {
+      await FortressDB.clearAllReadings();
+      allRecords = [];
+      filteredRecords = [];
+      renderTable();
+      loadStats();
+      FortressDashboard.showToast('Database dikosongkan', 'warning');
+    }
+  });
+
+  // Initial load
+  await FortressDB.init();
+  await loadStats();
+  await loadRecords();
+
+  // Start realtime pipeline & auto-refresh table every 5s
+  FortressRealtime.on('stats', async () => {
+    await loadStats();
+    await loadRecords();
+  });
+  await FortressRealtime.start();
+
+})();
+</script>
+</body>
+</html>

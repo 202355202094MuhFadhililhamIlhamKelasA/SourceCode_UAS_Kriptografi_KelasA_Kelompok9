@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORTRESS IoT — Login | Hybrid Encryption Security Platform</title>
+  <meta name="description"
+    content="FORTRESS IoT: Platform monitoring sensor IoT real-time berbasis enkripsi hibrida AES-256 + RSA-2048 untuk keamanan data industri." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+
+<body>
+  <!-- ─── Animated Background ──────────────────────────────── -->
+  <div class="login-bg">
+    <div class="login-bg-gradient"></div>
+    <div class="grid-bg"></div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- ─── Login Container ──────────────────────────────────── -->
+  <div class="login-page">
+    <div class="login-container">
+
+      <!-- Left Side Info -->
+      <div class="login-side">
+        <div class="login-side-title">
+          Sistem Keamanan <span>Enkripsi Hibrida</span><br>untuk IoT Industri
+        </div>
+        <p class="login-side-desc">
+          FORTRESS IoT melindungi setiap paket data sensor dengan lapisan enkripsi ganda —
+          AES-256-GCM untuk kecepatan, RSA-2048 untuk pertukaran kunci yang aman.
+          Data Anda terlindungi sejak dikirim hingga disimpan.
+        </p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <strong>AES-256-GCM Encryption</strong>
+              Enkripsi simetris berstandar militer untuk payload sensor
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(123,47,255,0.1); border:1px solid rgba(123,47,255,0.2);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#7b2fff" stroke-width="2" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 018 0v4" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <strong>RSA-2048 Key Encapsulation</strong>
+              Pertukaran kunci sesi yang aman menggunakan RSA-OAEP
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.2);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2" aria-hidden="true">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <strong>Real-Time Monitoring</strong>
+              Dashboard live dengan 6 sensor IoT dan anomaly detection
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon" style="background:rgba(255,184,0,0.1); border:1px solid rgba(255,184,0,0.2);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffb800" stroke-width="2" aria-hidden="true">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <strong>SHA-256 Integrity</strong>
+              Setiap paket diverifikasi hash untuk mendeteksi manipulasi data
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Card -->
+      <div class="login-card">
+        <div class="scan-effect"></div>
+
+        <!-- Brand -->
+        <div class="login-brand">
+          <div class="login-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="login-brand-name">FORTRESS</div>
+          <div class="login-brand-tagline">IoT Hybrid Encryption Security Platform</div>
+        </div>
+
+        <!-- Security Badges -->
+        <div class="security-badges">
+          <div class="sec-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            AES-256
+          </div>
+          <div class="sec-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 018 0v4" />
+            </svg>
+            RSA-2048
+          </div>
+          <div class="sec-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M12 1v4m0 14v4M4.22 4.22l2.83 2.83m9.9 9.9l2.83 2.83M1 12h4m14 0h4M4.22 19.78l2.83-2.83m9.9-9.9l2.83-2.83" />
+            </svg>
+            SHA-256
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form class="login-form" id="login-form" novalidate>
+          <div class="input-group">
+            <label class="input-label" for="username">Username</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <input id="username" name="username" class="input-field" type="text"
+                placeholder="admin / operator / viewer" autocomplete="username" required maxlength="64" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="password">Password</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 018 0v4" />
+              </svg>
+              <input id="password" name="password" class="input-field" type="password" placeholder="••••••••••••"
+                autocomplete="current-password" required maxlength="128" />
+              <button type="button" class="input-eye-btn" id="toggle-password" aria-label="Tampilkan password"
+                aria-pressed="false"
+                style="background:none; border:none; padding:0; cursor:pointer; color:inherit;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-option">
+            <label class="remember-me">
+              <input type="checkbox" id="remember-me" /> Ingat saya
+            </label>
+            <a href="#" id="forgot-password-link"
+              style="font-size:0.8rem; color:var(--primary); text-decoration:none; transition:opacity 0.2s;"
+              onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">Lupa Password?</a>
+          </div>
+
+          <!-- Key Generation Progress -->
+          <div class="key-gen-panel" id="key-gen-panel" style="display:none;" role="status" aria-live="polite">
+            <div class="key-gen-header">
+              <div class="key-gen-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path
+                    d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                </svg>
+                Membuat RSA Key Pair
+              </div>
+              <span class="key-gen-status" id="key-gen-percent">0%</span>
+            </div>
+            <div class="key-gen-progress-bar">
+              <div class="key-gen-progress-fill" id="key-gen-fill"></div>
+            </div>
+            <div class="key-hex-display" id="key-hex-display">00 00 00 00 00 00 00 00...</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary login-btn" id="login-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"
+              aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span id="login-btn-text">Masuk ke FORTRESS</span>
+          </button>
+        </form>
+
+        <!--
+          CATATAN: Panel kredensial demo sebelumnya menampilkan
+          admin/Fortress@2024 dan operator/Operator#123 langsung
+          di halaman login publik. Ini dihapus karena membocorkan
+          kredensial ke siapa pun yang membuka halaman. Jika ini
+          memang untuk lingkungan demo internal, tampilkan kredensial
+          lewat dokumentasi terpisah, bukan di UI produksi.
+        -->
+
+        <div id="login-error" role="alert"
+          style="display:none; margin-top:var(--space-3); padding:var(--space-3); border-radius:var(--radius-md); background:rgba(255,59,92,0.1); border:1px solid rgba(255,59,92,0.3); color:var(--danger); font-size:0.82rem; text-align:center;">
+          ⚠ Username atau password salah. Coba lagi.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Forgot Password Modal ──────────────────────────── -->
+  <div id="forgot-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title"
+    style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.75); backdrop-filter:blur(8px); align-items:center; justify-content:center;">
+    <div id="forgot-modal"
+      style="position:relative; width:100%; max-width:460px; margin:var(--space-6); background:rgba(8,13,24,0.97); border:1px solid rgba(0,212,255,0.25); border-radius:var(--radius-xl); padding:var(--space-10); box-shadow:0 0 80px rgba(0,212,255,0.12), 0 32px 64px rgba(0,0,0,0.5); animation:modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+      <!-- Top line glow -->
+      <div
+        style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(0,212,255,0.6),transparent); border-radius:inherit;">
+      </div>
+
+      <!-- Close button -->
+      <button id="forgot-close" type="button" aria-label="Tutup"
+        style="position:absolute; top:var(--space-4); right:var(--space-4); background:rgba(255,255,255,0.05); border:1px solid var(--border-subtle); border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-muted); transition:all 0.2s;"
+        onmouseover="this.style.background='rgba(255,59,92,0.15)'; this.style.color='var(--danger)'"
+        onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.color='var(--text-muted)'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Header -->
+      <div style="text-align:center; margin-bottom:var(--space-8);">
+        <div
+          style="width:64px; height:64px; background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(123,47,255,0.15)); border:1px solid rgba(0,212,255,0.3); border-radius:var(--radius-xl); display:flex; align-items:center; justify-content:center; margin:0 auto var(--space-4);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="1.5" width="30" height="30"
+            aria-hidden="true">
+            <path
+              d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+          </svg>
+        </div>
+        <h2 id="forgot-modal-title"
+          style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; background:linear-gradient(135deg,var(--primary),var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin:0 0 var(--space-2);">
+          Reset Password</h2>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">Verifikasi identitas Anda untuk mengganti
+          password</p>
+      </div>
+
+      <!-- Step 1: Select user + verify identity with current password -->
+      <div id="fp-step1">
+        <div class="input-group" style="margin-bottom:var(--space-5);">
+          <label class="input-label" for="fp-username">Username</label>
+          <div class="input-with-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input id="fp-username" name="fp-username" class="input-field" type="text"
+              placeholder="Masukkan username Anda" autocomplete="username"
+              style="padding-left:calc(var(--space-4) * 2 + 16px);" />
+          </div>
+        </div>
+
+        <!-- Identity verification: user must know their CURRENT password, it is never shown to them -->
+        <div class="input-group" style="margin-bottom:var(--space-5);">
+          <label class="input-label" for="fp-current-pw-input">Password Saat Ini</label>
+          <div class="input-with-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 018 0v4" />
+            </svg>
+            <input id="fp-current-pw-input" name="fp-current-pw-input" class="input-field" type="password"
+              placeholder="Masukkan password Anda saat ini" autocomplete="current-password"
+              style="padding-left:calc(var(--space-4) * 2 + 16px);" />
+          </div>
+          <p style="font-size:0.72rem; color:var(--text-muted); margin:6px 0 0;">
+            Kami tidak akan menampilkan password lama Anda. Ini hanya untuk memverifikasi bahwa Anda adalah pemilik
+            akun.
+          </p>
+        </div>
+
+        <button id="fp-next-btn" type="button" class="btn btn-primary"
+          style="width:100%; justify-content:center; padding:var(--space-4);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"
+            aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+          Lanjutkan
+        </button>
+        <div id="fp-step1-error" role="alert"
+          style="display:none; margin-top:var(--space-3); padding:var(--space-3); border-radius:var(--radius-md); background:rgba(255,59,92,0.1); border:1px solid rgba(255,59,92,0.3); color:var(--danger); font-size:0.78rem; text-align:center;">
+        </div>
+      </div>
+
+      <!-- Step 2: Set new password (identity already verified in step 1) -->
+      <div id="fp-step2" style="display:none;">
+        <!-- New password -->
+        <div class="input-group" style="margin-bottom:var(--space-4);">
+          <label class="input-label" for="fp-new-pw">Password Baru</label>
+          <div class="input-with-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 018 0v4" />
+            </svg>
+            <input id="fp-new-pw" name="fp-new-pw" class="input-field" type="password" placeholder="Minimal 8 karakter"
+              autocomplete="new-password" minlength="8"
+              style="padding-left:calc(var(--space-4) * 2 + 16px); padding-right:calc(var(--space-4) + 26px);" />
+            <button type="button" class="input-eye-btn" id="fp-toggle-new" aria-label="Tampilkan password baru"
+              aria-pressed="false"
+              style="background:none; border:none; padding:0; cursor:pointer; color:inherit;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirm password -->
+        <div class="input-group" style="margin-bottom:var(--space-5);">
+          <label class="input-label" for="fp-confirm-pw">Konfirmasi Password Baru</label>
+          <div class="input-with-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 12l2 2 4-4" />
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <input id="fp-confirm-pw" name="fp-confirm-pw" class="input-field" type="password"
+              placeholder="Ulangi password baru" autocomplete="new-password" minlength="8"
+              style="padding-left:calc(var(--space-4) * 2 + 16px); padding-right:calc(var(--space-4) + 26px);" />
+            <button type="button" class="input-eye-btn" id="fp-toggle-confirm" aria-label="Tampilkan konfirmasi password"
+              aria-pressed="false"
+              style="background:none; border:none; padding:0; cursor:pointer; color:inherit;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Password strength bar -->
+        <div style="margin-bottom:var(--space-5);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="font-size:0.72rem; color:var(--text-muted);">Kekuatan Password</span>
+            <span id="fp-strength-label" style="font-size:0.72rem; font-weight:600;">—</span>
+          </div>
+          <div style="height:4px; background:var(--bg-raised); border-radius:var(--radius-full); overflow:hidden;">
+            <div id="fp-strength-bar"
+              style="height:100%; width:0%; border-radius:var(--radius-full); transition:width 0.3s, background 0.3s;">
+            </div>
+          </div>
+        </div>
+
+        <div id="fp-step2-error" role="alert"
+          style="display:none; margin-bottom:var(--space-4); padding:var(--space-3); border-radius:var(--radius-md); background:rgba(255,59,92,0.1); border:1px solid rgba(255,59,92,0.3); color:var(--danger); font-size:0.78rem; text-align:center;">
+        </div>
+
+        <div style="display:flex; gap:var(--space-3);">
+          <button id="fp-back-btn" type="button" class="btn"
+            style="flex:1; justify-content:center; padding:var(--space-4); background:rgba(255,255,255,0.05); border:1px solid var(--border-subtle);">
+            ← Kembali
+          </button>
+          <button id="fp-save-btn" type="button" class="btn btn-primary"
+            style="flex:2; justify-content:center; padding:var(--space-4);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"
+              aria-hidden="true">
+              <path d="M9 12l2 2 4-4" />
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Simpan Password Baru
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Success (does NOT echo the new password back on screen) -->
+      <div id="fp-step3" style="display:none; text-align:center;">
+        <div
+          style="width:80px; height:80px; background:rgba(0,255,136,0.1); border:2px solid rgba(0,255,136,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto var(--space-6); animation:pulse-glow 2s ease infinite;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2.5" width="36" height="36"
+            aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </div>
+        <h3 style="font-size:1.2rem; font-weight:700; color:var(--accent); margin:0 0 var(--space-3);">Password
+          Berhasil Diubah!</h3>
+        <p id="fp-success-msg"
+          style="font-size:0.85rem; color:var(--text-muted); margin:0 0 var(--space-8); line-height:1.6;"></p>
+        <button id="fp-done-btn" type="button" class="btn btn-primary"
+          style="width:100%; justify-content:center; padding:var(--space-4);">
+          ✓ Tutup & Login Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/crypto.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-db.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      // Particle canvas animation
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animId;
+      let dpr = Math.max(1, window.devicePixelRatio || 1);
+
+      function resize() {
+        dpr = Math.max(1, window.devicePixelRatio || 1);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnParticle() {
+        return {
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 1.5 + 0.5,
+          opacity: Math.random() * 0.5 + 0.1,
+          color: Math.random() > 0.5 ? '#00d4ff' : '#7b2fff',
+        };
+      }
+
+      function initParticles() {
+        particles = Array.from({ length: 80 }, spawnParticle);
+      }
+
+      function connectParticles() {
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(0,212,255,${0.08 * (1 - dist / 120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > window.innerWidth) p.vx *= -1;
+          if (p.y < 0 || p.y > window.innerHeight) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color + Math.round(p.opacity * 255).toString(16).padStart(2, '0');
+          ctx.fill();
+        });
+        connectParticles();
+        animId = requestAnimationFrame(animate);
+      }
+
+      resize();
+      initParticles();
+      animate();
+      window.addEventListener('resize', () => { resize(); initParticles(); });
+
+      // Redirect if already logged in
+      if (window.FortressAuth && FortressAuth.isAuthenticated && FortressAuth.isAuthenticated()) {
+        window.location.href = 'dashboard.html';
+      }
+
+      // Toggle password visibility (real <button>, keyboard accessible)
+      const togglePw = document.getElementById('toggle-password');
+      const pwInput = document.getElementById('password');
+      togglePw.addEventListener('click', () => {
+        const show = pwInput.type === 'password';
+        pwInput.type = show ? 'text' : 'password';
+        togglePw.setAttribute('aria-pressed', String(show));
+        togglePw.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+      });
+
+      // Login Form
+      const form = document.getElementById('login-form');
+      const loginBtn = document.getElementById('login-btn');
+      const loginBtnText = document.getElementById('login-btn-text');
+      const keyGenPanel = document.getElementById('key-gen-panel');
+      const keyGenFill = document.getElementById('key-gen-fill');
+      const keyGenPercent = document.getElementById('key-gen-percent');
+      const keyHexDisplay = document.getElementById('key-hex-display');
+      const loginError = document.getElementById('login-error');
+
+      // Animated hex generator for visual effect only (not real key material)
+      let hexInterval;
+      function startHexAnimation() {
+        hexInterval = setInterval(() => {
+          const hex = Array.from({ length: 32 }, () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0')).join(' ');
+          keyHexDisplay.textContent = hex;
+        }, 80);
+      }
+      function stopHexAnimation() {
+        clearInterval(hexInterval);
+        keyHexDisplay.textContent = '✓ Key pair successfully generated';
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.style.display = 'none';
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!username || !password) {
+          loginError.textContent = '⚠ Harap isi username dan password.';
+          loginError.style.display = 'block';
+          return;
+        }
+
+        if (!window.FortressAuth || typeof FortressAuth.login !== 'function') {
+          loginError.textContent = '⚠ Layanan autentikasi tidak tersedia. Coba muat ulang halaman.';
+          loginError.style.display = 'block';
+          return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtnText.textContent = 'Mengautentikasi...';
+        keyGenPanel.style.display = 'block';
+        startHexAnimation();
+
+        try {
+          await FortressAuth.login(username, password, (percent, msg) => {
+            keyGenFill.style.width = percent + '%';
+            keyGenPercent.textContent = percent + '%';
+            loginBtnText.textContent = msg;
+          });
+          stopHexAnimation();
+          loginBtnText.textContent = '✓ Berhasil! Mengalihkan...';
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 600);
+        } catch (err) {
+          stopHexAnimation();
+          keyGenPanel.style.display = 'none';
+          loginError.textContent = '⚠ ' + (err && err.message ? err.message : 'Terjadi kesalahan saat login.');
+          loginError.style.display = 'block';
+          loginBtn.disabled = false;
+          loginBtnText.textContent = 'Masuk ke FORTRESS';
+        }
+      });
+    })();
+  </script>
+
+  <!-- Forgot Password Modal Script -->
+  <style>
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.88) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      // ── DOM refs ────────────────────────────────────────────
+      const overlay = document.getElementById('forgot-modal-overlay');
+      const closeBtn = document.getElementById('forgot-close');
+      const fpLink = document.getElementById('forgot-password-link');
+
+      const step1 = document.getElementById('fp-step1');
+      const step2 = document.getElementById('fp-step2');
+      const step3 = document.getElementById('fp-step3');
+
+      const fpUsernameInput = document.getElementById('fp-username');
+      const fpCurrentPwInput = document.getElementById('fp-current-pw-input');
+      const nextBtn = document.getElementById('fp-next-btn');
+      const step1Err = document.getElementById('fp-step1-error');
+
+      const newPwInput = document.getElementById('fp-new-pw');
+      const confirmInput = document.getElementById('fp-confirm-pw');
+      const toggleNew = document.getElementById('fp-toggle-new');
+      const toggleConf = document.getElementById('fp-toggle-confirm');
+      const strengthBar = document.getElementById('fp-strength-bar');
+      const strengthLbl = document.getElementById('fp-strength-label');
+      const step2Err = document.getElementById('fp-step2-error');
+      const backBtn = document.getElementById('fp-back-btn');
+      const saveBtn = document.getElementById('fp-save-btn');
+
+      const successMsg = document.getElementById('fp-success-msg');
+      const doneBtn = document.getElementById('fp-done-btn');
+
+      let selectedUser = '';
+      let lastFocusedEl = null;
+
+      // ── Helpers ─────────────────────────────────────────────
+      function openModal() {
+        resetModal();
+        lastFocusedEl = document.activeElement;
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        fpUsernameInput.focus();
+      }
+
+      function closeModal() {
+        overlay.style.display = 'none';
+        document.body.style.overflow = '';
+        if (lastFocusedEl) lastFocusedEl.focus();
+      }
+
+      function resetModal() {
+        step1.style.display = 'block';
+        step2.style.display = 'none';
+        step3.style.display = 'none';
+        step1Err.style.display = 'none';
+        step2Err.style.display = 'none';
+        fpUsernameInput.value = '';
+        fpCurrentPwInput.value = '';
+        newPwInput.value = '';
+        confirmInput.value = '';
+        newPwInput.type = 'password';
+        confirmInput.type = 'password';
+        updateStrength('');
+      }
+
+      function showStep(n) {
+        step1.style.display = n === 1 ? 'block' : 'none';
+        step2.style.display = n === 2 ? 'block' : 'none';
+        step3.style.display = n === 3 ? 'block' : 'none';
+      }
+
+      // Password strength: requires length AND a mix of character classes.
+      // A long password using only one character class (e.g. "aaaaaaaa")
+      // no longer counts as acceptable.
+      function getStrength(pw) {
+        let classes = 0;
+        if (/[A-Z]/.test(pw)) classes++;
+        if (/[a-z]/.test(pw)) classes++;
+        if (/[0-9]/.test(pw)) classes++;
+        if (/[^A-Za-z0-9]/.test(pw)) classes++;
+
+        let lengthScore = 0;
+        if (pw.length >= 8) lengthScore = 1;
+        if (pw.length >= 12) lengthScore = 2;
+
+        return { classes, lengthScore, total: classes + lengthScore };
+      }
+
+      function isAcceptable(pw) {
+        const s = getStrength(pw);
+        return pw.length >= 8 && s.classes >= 2;
+      }
+
+      function updateStrength(pw) {
+        if (pw.length === 0) {
+          strengthBar.style.width = '0%';
+          strengthLbl.textContent = '—';
+          strengthLbl.style.color = 'var(--text-muted)';
+          return;
+        }
+        const s = getStrength(pw);
+        const pct = Math.round((s.total / 6) * 100);
+        let label = 'Lemah', color = '#ff3b5c';
+        if (!isAcceptable(pw)) {
+          label = 'Lemah'; color = '#ff3b5c';
+        } else if (s.total <= 3) {
+          label = 'Cukup'; color = '#ffb800';
+        } else if (s.total <= 4) {
+          label = 'Kuat'; color = '#00d4ff';
+        } else {
+          label = 'Sangat Kuat'; color = '#00ff88';
+        }
+        strengthBar.style.width = pct + '%';
+        strengthBar.style.background = color;
+        strengthLbl.textContent = label;
+        strengthLbl.style.color = color;
+      }
+
+      // ── Event Listeners ─────────────────────────────────────
+      fpLink.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+      closeBtn.addEventListener('click', closeModal);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.style.display === 'flex') closeModal();
+      });
+
+      // Step 1 → Step 2 : verify identity via current password, never reveal it
+      nextBtn.addEventListener('click', async () => {
+        const username = fpUsernameInput.value.trim();
+        const currentPw = fpCurrentPwInput.value;
+        step1Err.style.display = 'none';
+
+        if (!username || !currentPw) {
+          step1Err.textContent = '⚠ Harap isi username dan password Anda saat ini.';
+          step1Err.style.display = 'block';
+          return;
+        }
+
+        if (!window.FortressAuth || typeof FortressAuth.verifyPassword !== 'function') {
+          step1Err.textContent = '⚠ Layanan verifikasi tidak tersedia. Coba muat ulang halaman.';
+          step1Err.style.display = 'block';
+          return;
+        }
+
+        nextBtn.disabled = true;
+        try {
+          // auth.js should verify the given password against the stored
+          // hash server-side / via Supabase, and must NEVER return the
+          // plaintext password to the client.
+          const valid = await FortressAuth.verifyPassword(username, currentPw);
+          if (!valid) {
+            step1Err.textContent = '⚠ Username atau password tidak cocok.';
+            step1Err.style.display = 'block';
+            return;
+          }
+          selectedUser = username;
+          newPwInput.value = '';
+          confirmInput.value = '';
+          updateStrength('');
+          showStep(2);
+        } catch (err) {
+          step1Err.textContent = '⚠ ' + (err && err.message ? err.message : 'Gagal memverifikasi. Coba lagi.');
+          step1Err.style.display = 'block';
+        } finally {
+          nextBtn.disabled = false;
+        }
+      });
+
+      // Password visibility toggles
+      toggleNew.addEventListener('click', () => {
+        const show = newPwInput.type === 'password';
+        newPwInput.type = show ? 'text' : 'password';
+        toggleNew.setAttribute('aria-pressed', String(show));
+      });
+      toggleConf.addEventListener('click', () => {
+        const show = confirmInput.type === 'password';
+        confirmInput.type = show ? 'text' : 'password';
+        toggleConf.setAttribute('aria-pressed', String(show));
+      });
+
+      // Live strength update
+      newPwInput.addEventListener('input', () => updateStrength(newPwInput.value));
+
+      // Step 2 → Back
+      backBtn.addEventListener('click', () => showStep(1));
+
+      // Step 2 → Save
+      saveBtn.addEventListener('click', async () => {
+        const newPw = newPwInput.value;
+        const conf = confirmInput.value;
+        step2Err.style.display = 'none';
+
+        if (!isAcceptable(newPw)) {
+          step2Err.textContent = '⚠ Password minimal 8 karakter dan harus menggabungkan minimal 2 jenis karakter (huruf besar, huruf kecil, angka, simbol).';
+          step2Err.style.display = 'block'; return;
+        }
+        if (newPw !== conf) {
+          step2Err.textContent = '⚠ Konfirmasi password tidak cocok.';
+          step2Err.style.display = 'block'; return;
+        }
+
+        if (!window.FortressAuth || typeof FortressAuth.resetPassword !== 'function') {
+          step2Err.textContent = '⚠ Layanan penyimpanan tidak tersedia. Coba muat ulang halaman.';
+          step2Err.style.display = 'block'; return;
+        }
+
+        saveBtn.disabled = true;
+        try {
+          // auth.js is responsible for hashing newPw before storing it —
+          // this page never sees or stores plaintext long-term.
+          const ok = await FortressAuth.resetPassword(selectedUser, newPw);
+          if (!ok) {
+            step2Err.textContent = '⚠ Gagal menyimpan password. Coba lagi.';
+            step2Err.style.display = 'block';
+            return;
+          }
+          const roleMap = { admin: 'Administrator', operator: 'Operator', viewer: 'Viewer' };
+          successMsg.textContent = `Password akun "${selectedUser}" (${roleMap[selectedUser] || selectedUser}) berhasil diperbarui. Gunakan password baru Anda untuk login.`;
+          // Note: the new password is intentionally NOT echoed back on screen.
+          showStep(3);
+        } catch (err) {
+          step2Err.textContent = '⚠ ' + (err && err.message ? err.message : 'Gagal menyimpan password.');
+          step2Err.style.display = 'block';
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+
+      // Done — close + prefill login
+      doneBtn.addEventListener('click', () => {
+        closeModal();
+        const unInput = document.getElementById('username');
+        if (unInput) { unInput.value = selectedUser; unInput.focus(); }
+      });
+    })();
+  </script>
+</body>
+
+</html>

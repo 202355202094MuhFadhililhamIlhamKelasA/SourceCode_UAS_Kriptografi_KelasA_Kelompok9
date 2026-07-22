@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Enkripsi — FORTRESS IoT</title>
+  <meta name="description" content="Lab enkripsi interaktif FORTRESS IoT: demonstrasi langkah-demi-langkah AES-256-GCM dan RSA-OAEP-2048." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="sidebar-logo-text">
+        <span class="sidebar-logo-name">FORTRESS</span>
+        <span class="sidebar-logo-sub">IoT Security Platform</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigasi Utama</div>
+      <a href="dashboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="monitor.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Monitor Sensor
+      </a>
+      <a href="encryption.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        Lab Enkripsi
+      </a>
+      <a href="database.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+        Database
+      </a>
+      <div class="nav-section-label" style="margin-top:var(--space-4)">Keamanan</div>
+      <a href="alerts.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        Alerts & Log
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user-btn">
+        <div class="user-avatar" id="sidebar-user-avatar">AD</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Admin</div>
+          <div class="user-role" id="sidebar-user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h2>Lab Enkripsi Hibrida</h2>
+        <span>Demo interaktif AES-256-GCM + RSA-OAEP-2048</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-time" id="topbar-clock">--:--:--</div>
+        <button class="btn btn-outline btn-sm" id="logout-btn">Keluar</button>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          Laboratorium Enkripsi
+        </div>
+        <h1>Demo Enkripsi Hibrida</h1>
+        <p>Pelajari cara sistem FORTRESS IoT mengenkripsi data sensor secara nyata menggunakan Web Crypto API browser Anda.</p>
+      </div>
+
+      <!-- ─── Key Management ─── -->
+      <div class="grid-2" style="margin-bottom:var(--space-8);">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              RSA-2048 Key Pair
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-regen-keys">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+              Regenerasi Key
+            </button>
+          </div>
+          <div class="card-body">
+            <div style="margin-bottom:var(--space-4);">
+              <div class="section-title">Public Key (JWK)</div>
+              <div class="code-block" id="public-key-display" style="color:var(--primary);">Memuat...</div>
+            </div>
+            <div>
+              <div class="section-title">Key Info</div>
+              <div class="key-info-row">
+                <div class="key-info-item">
+                  <span class="key-info-label">Algoritma</span>
+                  <span class="key-info-value">RSA-OAEP</span>
+                </div>
+                <div class="key-info-item">
+                  <span class="key-info-label">Modulus Length</span>
+                  <span class="key-info-value">2048 bit</span>
+                </div>
+                <div class="key-info-item">
+                  <span class="key-info-label">Hash</span>
+                  <span class="key-info-value">SHA-256</span>
+                </div>
+                <div class="key-info-item">
+                  <span class="key-info-label">Dibuat</span>
+                  <span class="key-info-value" id="key-created-at">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How it works -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Cara Kerja Enkripsi Hibrida
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num-col"><div class="step-num">1</div><div class="step-line"></div></div>
+                <div class="step-body">
+                  <div class="step-title">Generate AES Session Key</div>
+                  <div class="step-desc">Setiap paket sensor mendapat AES-256 key baru yang dibangkitkan secara acak menggunakan CSPRNG.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num-col"><div class="step-num">2</div><div class="step-line"></div></div>
+                <div class="step-body">
+                  <div class="step-title">Enkripsi Data dengan AES-GCM</div>
+                  <div class="step-desc">Payload JSON sensor dienkripsi menggunakan AES-256-GCM dengan IV 96-bit acak. GCM menyertakan authentication tag.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num-col"><div class="step-num">3</div><div class="step-line"></div></div>
+                <div class="step-body">
+                  <div class="step-title">Enkripsi AES Key dengan RSA</div>
+                  <div class="step-desc">AES session key dienkripsi dengan RSA-OAEP menggunakan public key. Hanya pemilik private key yang bisa mendekripsi.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num-col"><div class="step-num">4</div></div>
+                <div class="step-body">
+                  <div class="step-title">Hash SHA-256 untuk Integritas</div>
+                  <div class="step-desc">Ciphertext di-hash dengan SHA-256 untuk mendeteksi manipulasi data. Verifikasi dilakukan sebelum dekripsi.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Interactive Encrypt/Decrypt Demo ─── -->
+      <div class="card" style="margin-bottom:var(--space-8);">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Demo Enkripsi Interaktif
+          </div>
+          <span class="badge badge-purple">Web Crypto API</span>
+        </div>
+        <div class="card-body">
+          <div class="grid-2" style="gap:var(--space-6);">
+            <!-- Input -->
+            <div>
+              <div class="section-title">Data Input (Simulasi Sensor)</div>
+              <textarea id="demo-input" class="input-field input-mono" rows="6" style="resize:vertical;"
+                placeholder='{"sensorId":"TEMP-001","value":24.5,"unit":"°C","status":"normal","timestamp":"2024-01-01T00:00:00Z"}'></textarea>
+              <div style="margin-top:var(--space-3); display:flex; gap:var(--space-3); flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btn-encrypt">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+                  Enkripsi
+                </button>
+                <button class="btn btn-accent" id="btn-decrypt" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+                  Dekripsi
+                </button>
+                <button class="btn btn-outline" id="btn-sample">📡 Muat Contoh Sensor</button>
+              </div>
+            </div>
+
+            <!-- Output -->
+            <div>
+              <div class="section-title">Hasil Enkripsi</div>
+              <div id="encrypt-result">
+                <div style="display:flex; flex-direction:column; gap:var(--space-3);">
+                  <div>
+                    <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em;">Ciphertext (AES-256-GCM)</div>
+                    <div class="code-block" id="output-cipher" style="max-height:80px;">—</div>
+                  </div>
+                  <div>
+                    <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em;">Encrypted AES Key (RSA)</div>
+                    <div class="code-block" id="output-enc-key" style="color:var(--secondary); max-height:60px;">—</div>
+                  </div>
+                  <div style="display:flex; gap:var(--space-4);">
+                    <div style="flex:1;">
+                      <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em;">IV (96-bit)</div>
+                      <div class="code-block" id="output-iv" style="color:var(--warning);">—</div>
+                    </div>
+                    <div style="flex:1;">
+                      <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em;">SHA-256 Hash</div>
+                      <div class="code-block" id="output-hash" style="color:var(--accent); max-height:60px;">—</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decryption Result -->
+          <div id="decrypt-section" style="display:none; margin-top:var(--space-6);">
+            <div class="divider-with-text">Hasil Dekripsi</div>
+            <div style="display:flex; align-items:center; gap:var(--space-3); margin-bottom:var(--space-3);">
+              <span id="integrity-badge">—</span>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Verifikasi integritas SHA-256</span>
+            </div>
+            <div class="code-block" id="output-decrypted" style="color:var(--accent); max-height:120px;">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Algorithm Comparison ─── -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            Perbandingan Algoritma Enkripsi
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kriteria</th>
+                  <th style="color:var(--primary)">AES-256-GCM</th>
+                  <th style="color:var(--secondary)">RSA-2048</th>
+                  <th style="color:var(--accent)">Hybrid (FORTRESS)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Jenis</td>
+                  <td>Simetris</td>
+                  <td>Asimetris</td>
+                  <td>Kombinasi</td>
+                </tr>
+                <tr>
+                  <td>Kecepatan</td>
+                  <td><span class="badge badge-success">Sangat Cepat</span></td>
+                  <td><span class="badge badge-warning">Lambat</span></td>
+                  <td><span class="badge badge-success">Cepat</span></td>
+                </tr>
+                <tr>
+                  <td>Keamanan Kunci</td>
+                  <td><span class="badge badge-warning">Perlu Channel Aman</span></td>
+                  <td><span class="badge badge-success">Aman</span></td>
+                  <td><span class="badge badge-success">Sangat Aman</span></td>
+                </tr>
+                <tr>
+                  <td>Authentication</td>
+                  <td><span class="badge badge-success">✓ GCM Tag</span></td>
+                  <td><span class="badge badge-info">Signature</span></td>
+                  <td><span class="badge badge-success">✓ GCM + Hash</span></td>
+                </tr>
+                <tr>
+                  <td>Ukuran Kunci</td>
+                  <td class="font-mono">256 bit</td>
+                  <td class="font-mono">2048 bit</td>
+                  <td class="font-mono">256 + 2048 bit</td>
+                </tr>
+                <tr>
+                  <td>Cocok untuk IoT</td>
+                  <td><span class="badge badge-success">✓</span></td>
+                  <td><span class="badge badge-warning">Terbatas</span></td>
+                  <td><span class="badge badge-success">✓ Ideal</span></td>
+                </tr>
+                <tr>
+                  <td>Digunakan untuk</td>
+                  <td>Enkripsi payload data</td>
+                  <td>Enkripsi session key</td>
+                  <td>Enkripsi end-to-end lengkap</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/crypto.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+(async function() {
+  if (!FortressAuth.requireAuth()) return;
+  FortressDashboard.initSidebar();
+  FortressDashboard.initClock();
+
+  document.getElementById('logout-btn').addEventListener('click', () => FortressAuth.logout());
+  document.getElementById('sidebar-user-btn').addEventListener('click', () => FortressAuth.logout());
+
+  let currentKeyPair = FortressAuth.getKeyPair();
+  let lastEncResult = null;
+
+  async function displayPublicKey() {
+    if (!currentKeyPair) return;
+    try {
+      const jwk = await FortressCrypto.exportPublicKeyJWK(currentKeyPair.publicKey);
+      document.getElementById('public-key-display').textContent = JSON.stringify({ n: jwk.n ? jwk.n.substring(0,40)+'...' : '—', e: jwk.e, kty: jwk.kty, alg: jwk.alg }, null, 2);
+      document.getElementById('key-created-at').textContent = new Date().toLocaleString('id-ID');
+    } catch(e) {
+      document.getElementById('public-key-display').textContent = 'Key tidak tersedia. Silakan login ulang.';
+    }
+  }
+
+  displayPublicKey();
+
+  // Regen keys
+  document.getElementById('btn-regen-keys').addEventListener('click', async () => {
+    FortressDashboard.showToast('Membuat RSA key pair baru...', 'info');
+    currentKeyPair = await FortressAuth.rotateKeys();
+    displayPublicKey();
+    lastEncResult = null;
+    document.getElementById('btn-decrypt').disabled = true;
+    FortressDashboard.showToast('✓ RSA-2048 key pair berhasil diperbarui', 'success');
+  });
+
+  // Sample sensor data
+  const samples = [
+    { sensorId: 'TEMP-001', value: 26.7, unit: '°C', status: 'normal', location: 'Zone-A', timestamp: new Date().toISOString() },
+    { sensorId: 'CO2-005', value: 1250, unit: 'ppm', status: 'warning', location: 'Zone-B', timestamp: new Date().toISOString() },
+    { sensorId: 'VIB-006', value: 7.8, unit: 'mm/s', status: 'critical', location: 'Zone-C', timestamp: new Date().toISOString() },
+  ];
+  let sampleIdx = 0;
+
+  document.getElementById('btn-sample').addEventListener('click', () => {
+    document.getElementById('demo-input').value = JSON.stringify(samples[sampleIdx % samples.length], null, 2);
+    sampleIdx++;
+  });
+
+  // Set default input
+  document.getElementById('demo-input').value = JSON.stringify(samples[0], null, 2);
+
+  // Encrypt
+  document.getElementById('btn-encrypt').addEventListener('click', async () => {
+    const input = document.getElementById('demo-input').value.trim();
+    if (!input) { FortressDashboard.showToast('Masukkan data terlebih dahulu', 'warning'); return; }
+    if (!currentKeyPair) { FortressDashboard.showToast('Tidak ada RSA key pair', 'error'); return; }
+
+    let data;
+    try { data = JSON.parse(input); } catch(e) { FortressDashboard.showToast('Format JSON tidak valid', 'error'); return; }
+
+    document.getElementById('btn-encrypt').disabled = true;
+    document.getElementById('btn-encrypt').textContent = 'Mengenkripsi...';
+
+    try {
+      const result = await FortressCrypto.hybridEncrypt(data, currentKeyPair.publicKey);
+      lastEncResult = result;
+
+      const cipherHex = FortressCrypto.bufferToHex(result.encryptedPayload);
+      const keyHex = FortressCrypto.bufferToHex(result.encryptedKey);
+      const ivHex = FortressCrypto.bufferToHex(result.iv);
+
+      document.getElementById('output-cipher').textContent = cipherHex;
+      document.getElementById('output-enc-key').textContent = keyHex;
+      document.getElementById('output-iv').textContent = ivHex;
+      document.getElementById('output-hash').textContent = result.sha256Hash;
+      document.getElementById('decrypt-section').style.display = 'none';
+      document.getElementById('btn-decrypt').disabled = false;
+
+      FortressDashboard.showToast('✓ Enkripsi berhasil — AES-256-GCM + RSA-OAEP', 'success');
+    } catch(e) {
+      FortressDashboard.showToast('Error enkripsi: ' + e.message, 'error');
+      console.error(e);
+    } finally {
+      document.getElementById('btn-encrypt').disabled = false;
+      document.getElementById('btn-encrypt').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Enkripsi`;
+    }
+  });
+
+  // Decrypt
+  document.getElementById('btn-decrypt').addEventListener('click', async () => {
+    if (!lastEncResult || !currentKeyPair) return;
+    document.getElementById('btn-decrypt').disabled = true;
+    document.getElementById('btn-decrypt').textContent = 'Mendekripsi...';
+
+    try {
+      // Verify integrity first
+      const verified = await FortressCrypto.verifyIntegrity(lastEncResult.encryptedPayload, lastEncResult.sha256Hash);
+      const decrypted = await FortressCrypto.hybridDecrypt(
+        lastEncResult.encryptedPayload,
+        lastEncResult.encryptedKey,
+        lastEncResult.iv,
+        currentKeyPair.privateKey
+      );
+
+      document.getElementById('decrypt-section').style.display = 'block';
+      document.getElementById('output-decrypted').textContent = JSON.stringify(decrypted, null, 2);
+      document.getElementById('integrity-badge').innerHTML = verified
+        ? '<span class="badge badge-success">✓ Integritas Terverifikasi</span>'
+        : '<span class="badge badge-danger">⚠ Integritas Gagal</span>';
+
+      FortressDashboard.showToast('✓ Dekripsi berhasil — data autentik', 'success');
+    } catch(e) {
+      FortressDashboard.showToast('Error dekripsi: ' + e.message, 'error');
+    } finally {
+      document.getElementById('btn-decrypt').disabled = false;
+      document.getElementById('btn-decrypt').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Dekripsi`;
+    }
+  });
+})();
+</script>
+</body>
+</html>

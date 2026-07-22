@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — FORTRESS IoT</title>
+  <meta name="description" content="Dashboard utama FORTRESS IoT: overview keamanan, statistik enkripsi, dan status sensor real-time." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div class="app-shell">
+  <!-- ─── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="sidebar-logo-text">
+        <span class="sidebar-logo-name">FORTRESS</span>
+        <span class="sidebar-logo-sub">IoT Security Platform</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigasi Utama</div>
+      <a href="dashboard.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="monitor.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Monitor Sensor
+      </a>
+      <a href="encryption.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        Lab Enkripsi
+      </a>
+      <a href="database.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+        Database
+      </a>
+
+      <div class="nav-section-label" style="margin-top:var(--space-4)">Keamanan</div>
+      <a href="alerts.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        Alerts & Log
+        <span class="nav-badge" id="nav-alert-count">0</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user-btn">
+        <div class="user-avatar" id="sidebar-user-avatar">AD</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Admin Utama</div>
+          <div class="user-role" id="sidebar-user-role">Administrator</div>
+        </div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color:var(--text-muted); flex-shrink:0;"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── Main Content ─────────────────────────────────────── -->
+  <main class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title">
+        <h2>Security Dashboard</h2>
+        <span>Overview sistem keamanan IoT real-time</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-time" id="topbar-clock">--:--:--</div>
+        <div class="status-line">
+          <span class="dot dot-success"></span>
+          <span style="font-size:0.78rem; color:var(--accent);">SISTEM AKTIF</span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar
+        </button>
+      </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-content stagger">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="page-header-eyebrow">
+          <span class="dot dot-success"></span>
+          Real-Time Monitoring
+        </div>
+        <h1>FORTRESS IoT Dashboard</h1>
+        <p>Sistem enkripsi hibrida aktif — memantau dan melindungi data sensor secara otomatis</p>
+      </div>
+
+      <!-- ─── Stat Cards ─── -->
+      <div class="grid-4" style="margin-bottom:var(--space-8);">
+        <div class="card card-glow-primary stat-card primary">
+          <div class="stat-icon primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Sensor Aktif</div>
+            <div class="stat-value primary" id="stat-sensors">6</div>
+            <div class="stat-change up">↑ 100% uptime</div>
+          </div>
+        </div>
+        <div class="card stat-card secondary">
+          <div class="stat-icon secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Data Terenkripsi</div>
+            <div class="stat-value secondary" id="stat-encrypted">0</div>
+            <div class="stat-change up" id="stat-enc-rate">0 pkt/s</div>
+          </div>
+        </div>
+        <div class="card stat-card danger">
+          <div class="stat-icon danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Anomali Terdeteksi</div>
+            <div class="stat-value danger" id="stat-anomalies">0</div>
+            <div class="stat-change" id="stat-anomaly-label" style="color:var(--text-muted);">Memantau...</div>
+          </div>
+        </div>
+        <div class="card stat-card accent">
+          <div class="stat-icon accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Skor Keamanan</div>
+            <div class="stat-value accent" id="stat-score">98</div>
+            <div class="stat-change up">↑ Sangat Aman</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Middle Row ─── -->
+      <div class="grid-2" style="margin-bottom:var(--space-8);">
+
+        <!-- Activity Feed -->
+        <div class="card" style="max-height: 420px; display:flex; flex-direction:column;">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Aktivitas Enkripsi Live
+            </div>
+            <span class="badge badge-success"><span class="dot dot-success"></span> LIVE</span>
+          </div>
+          <div style="flex:1; overflow-y:auto; padding:var(--space-4) var(--space-6);">
+            <div class="activity-feed" id="activity-feed">
+              <div class="activity-item">
+                <div class="activity-icon" style="background:rgba(0,212,255,0.1);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+                </div>
+                <div class="activity-body">
+                  <div class="activity-title">Menunggu data sensor...</div>
+                  <div class="activity-sub">Memulai pipeline enkripsi</div>
+                </div>
+                <div class="activity-time">--:--:--</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Score + System Status -->
+        <div style="display:flex; flex-direction:column; gap:var(--space-6);">
+          <div class="card" style="flex:1;">
+            <div class="card-header">
+              <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Skor Keamanan Sistem
+              </div>
+            </div>
+            <div class="security-score-wrap">
+              <div class="ring-container">
+                <svg class="ring-svg" viewBox="0 0 130 130" id="security-ring-svg">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:#00ff88"/>
+                      <stop offset="100%" style="stop-color:#00d4ff"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="65" cy="65" r="55"/>
+                  <circle class="ring-progress" cx="65" cy="65" r="55"
+                    stroke-dasharray="345.6" stroke-dashoffset="6.9"/>
+                </svg>
+                <div class="ring-value">
+                  <div class="ring-number" id="ring-number">98</div>
+                  <div class="ring-sub">/ 100</div>
+                </div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:0.85rem; font-weight:600; color:var(--accent); margin-bottom:4px;">Sangat Aman</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Semua sistem berjalan normal</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Encryption Status -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                Status Enkripsi
+              </div>
+            </div>
+            <div class="card-body" style="padding-top:var(--space-4);">
+              <div class="key-info-row">
+                <div class="key-info-item">
+                  <span class="key-info-label">Algoritma Enkripsi</span>
+                  <span class="key-info-value">AES-256-GCM</span>
+                </div>
+                <div class="key-info-item">
+                  <span class="key-info-label">Algoritma Kunci</span>
+                  <span class="key-info-value">RSA-OAEP-2048</span>
+                </div>
+                <div class="key-info-item">
+                  <span class="key-info-label">Integrity Check</span>
+                  <span class="key-info-value">SHA-256</span>
+                </div>
+                <div class="key-info-item">
+                  <span class="key-info-label">Total Paket</span>
+                  <span class="key-info-value" id="key-stat-packets">0 packets</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Bottom Row: Sensor Overview ─── -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            Overview Sensor IoT
+          </div>
+          <a href="monitor.html" class="btn btn-outline btn-sm">
+            Lihat Detail →
+          </a>
+        </div>
+        <div class="card-body">
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="sensor-overview-table">
+              <thead>
+                <tr>
+                  <th>Sensor ID</th>
+                  <th>Nama</th>
+                  <th>Nilai Terkini</th>
+                  <th>Status</th>
+                  <th>Enkripsi</th>
+                  <th>Paket Terakhir</th>
+                  <th>Update</th>
+                </tr>
+              </thead>
+              <tbody id="sensor-table-body">
+                <tr>
+                  <td colspan="7" style="text-align:center; color:var(--text-muted); padding:var(--space-8);">
+                    Memulai sensor simulator...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Encryption Pipeline Diagram ─── -->
+      <div class="card" style="margin-top:var(--space-6);">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+            Alur Enkripsi Hibrida
+          </div>
+          <span class="badge badge-purple">AES + RSA</span>
+        </div>
+        <div class="enc-flow">
+          <!-- Step 1 -->
+          <div class="enc-step">
+            <div class="enc-step-icon" style="background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.3);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <span class="enc-step-label">Sensor Data</span>
+          </div>
+          <div class="enc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <!-- Step 2 -->
+          <div class="enc-step">
+            <div class="enc-step-icon" style="background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.3);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            </div>
+            <span class="enc-step-label">Generate AES Key</span>
+          </div>
+          <div class="enc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <!-- Step 3 -->
+          <div class="enc-step">
+            <div class="enc-step-icon" style="background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.3);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+            </div>
+            <span class="enc-step-label">Enkripsi AES-GCM</span>
+          </div>
+          <div class="enc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <!-- Step 4 -->
+          <div class="enc-step">
+            <div class="enc-step-icon" style="background:rgba(123,47,255,0.1); border:1px solid rgba(123,47,255,0.3);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#7b2fff" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            </div>
+            <span class="enc-step-label">Enkripsi Kunci RSA</span>
+          </div>
+          <div class="enc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <!-- Step 5 -->
+          <div class="enc-step">
+            <div class="enc-step-icon" style="background:rgba(255,184,0,0.1); border:1px solid rgba(255,184,0,0.3);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffb800" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+            </div>
+            <span class="enc-step-label">Simpan ke DB</span>
+          </div>
+          <div class="enc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <!-- Step 6 -->
+          <div class="enc-step">
+            <div class="enc-step-icon" style="background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.3);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </div>
+            <span class="enc-step-label">Dashboard Live</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end page-content -->
+  </main>
+</div><!-- end app-shell -->
+
+<!-- Scripts -->
+<script src="js/crypto.js"></script>
+<script src="js/sensors.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/realtime.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+(async function() {
+  if (!FortressAuth.requireAuth()) return;
+  FortressDashboard.initSidebar();
+  FortressDashboard.initClock();
+
+  const logoutBtn = document.getElementById('logout-btn');
+  if (logoutBtn) logoutBtn.addEventListener('click', () => FortressAuth.logout());
+  document.getElementById('sidebar-user-btn').addEventListener('click', () => FortressAuth.logout());
+
+  // Stat elements
+  const statEncrypted = document.getElementById('stat-encrypted');
+  const statAnomalies = document.getElementById('stat-anomalies');
+  const statEncRate = document.getElementById('stat-enc-rate');
+  const statScore = document.getElementById('stat-score');
+  const ringNumber = document.getElementById('ring-number');
+  const keyStatPackets = document.getElementById('key-stat-packets');
+  const navAlertCount = document.getElementById('nav-alert-count');
+
+  // Activity Feed
+  const activityFeed = document.getElementById('activity-feed');
+  let feedItems = [];
+
+  function addActivity(packet) {
+    const colors = { normal: '#00ff88', warning: '#ffb800', critical: '#ff3b5c' };
+    const color = colors[packet.status] || '#00d4ff';
+    const time = FortressDashboard.formatTime(packet.timestamp);
+
+    const item = document.createElement('div');
+    item.className = 'activity-item';
+    item.innerHTML = `
+      <div class="activity-icon" style="background:${color}18; border:1px solid ${color}30;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" width="14" height="14">
+          <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>
+        </svg>
+      </div>
+      <div class="activity-body">
+        <div class="activity-title">${packet.name} — ${packet.value !== undefined ? packet.value.toFixed(2) : '--'} ${packet.unit || ''}</div>
+        <div class="activity-sub">${packet.encryptedHex || '—'}</div>
+      </div>
+      <div class="activity-time">${time}</div>
+    `;
+    feedItems.unshift(item);
+    if (feedItems.length > 12) {
+      const old = feedItems.pop();
+      old.remove();
+    }
+    activityFeed.prepend(item);
+  }
+
+  // Sensor Table
+  const sensorTableBody = document.getElementById('sensor-table-body');
+
+  function updateSensorTable(readings) {
+    const rows = Object.values(readings).map(r => {
+      const statusBadge = FortressDashboard.statusBadge(r.status);
+      return `
+        <tr>
+          <td class="cell-mono">${r.sensorId}</td>
+          <td style="font-weight:500; color:var(--text-primary);">${r.name}</td>
+          <td style="font-family:var(--font-mono); color:var(--primary); font-weight:600;">${r.value.toFixed(3)} ${r.unit}</td>
+          <td>${statusBadge}</td>
+          <td><span class="badge badge-info">🔒 AES-256</span></td>
+          <td class="cell-mono">${r.packetId}</td>
+          <td style="color:var(--text-muted); font-size:0.78rem;">Baru saja</td>
+        </tr>
+      `;
+    });
+    sensorTableBody.innerHTML = rows.join('');
+  }
+
+  let totalAnomalies = 0;
+  let alertCount = 0;
+
+  // Start real-time pipeline
+  FortressRealtime.on('packet', (packet) => {
+    addActivity(packet);
+    if (packet.isAnomaly) {
+      totalAnomalies++;
+      alertCount++;
+      navAlertCount.textContent = alertCount;
+      FortressDashboard.animateCount(statAnomalies, totalAnomalies);
+      // Score degrades slightly on anomaly
+      const newScore = Math.max(70, 98 - Math.floor(totalAnomalies * 0.5));
+      statScore.textContent = newScore;
+      ringNumber.textContent = newScore;
+      // Update ring
+      const r = 55, circ = 2 * Math.PI * r;
+      const el = document.querySelector('.ring-progress');
+      if (el) el.style.strokeDashoffset = circ - (newScore / 100) * circ;
+    }
+  });
+
+  FortressRealtime.on('stats', (stats) => {
+    FortressDashboard.animateCount(statEncrypted, stats.processedCount);
+    statEncRate.textContent = stats.encryptionRate + ' pkt/s';
+    keyStatPackets.textContent = stats.processedCount.toLocaleString() + ' packets';
+  });
+
+  // Listen to sensor updates for table
+  FortressSensors.onUpdate((readings) => {
+    updateSensorTable(readings);
+  });
+
+  await FortressRealtime.start();
+  FortressDashboard.showToast('🔒 Sistem enkripsi aktif — monitoring dimulai', 'success');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alerts & Log — FORTRESS IoT</title>
+  <meta name="description" content="Security alerts dan log keamanan FORTRESS IoT: anomaly detection, security events, dan audit trail." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="sidebar-logo-text">
+        <span class="sidebar-logo-name">FORTRESS</span>
+        <span class="sidebar-logo-sub">IoT Security Platform</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigasi Utama</div>
+      <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a href="monitor.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Monitor Sensor</a>
+      <a href="encryption.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Lab Enkripsi</a>
+      <a href="database.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>Database</a>
+      <div class="nav-section-label" style="margin-top:var(--space-4)">Keamanan</div>
+      <a href="alerts.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        Alerts & Log
+        <span class="nav-badge" id="nav-alert-count">0</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user-btn">
+        <div class="user-avatar" id="sidebar-user-avatar">AD</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Admin</div>
+          <div class="user-role" id="sidebar-user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h2>Security Alerts & Log</h2>
+        <span>Anomaly detection, audit trail, dan security events</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-time" id="topbar-clock">--:--:--</div>
+        <button class="btn btn-outline btn-sm" id="btn-sim-attack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          Simulasi Serangan
+        </button>
+        <button class="btn btn-outline btn-sm" id="logout-btn">Keluar</button>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="page-header-eyebrow">
+          <span class="dot dot-danger"></span>
+          Security Monitoring
+        </div>
+        <h1>Alert & Security Log</h1>
+        <p>Semua event keamanan dicatat secara otomatis termasuk anomali sensor, enkripsi/dekripsi, dan potensi intrusi.</p>
+      </div>
+
+      <!-- Alert Stats -->
+      <div class="grid-4" style="margin-bottom:var(--space-8);">
+        <div class="card stat-card danger">
+          <div class="stat-icon danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Critical</div>
+            <div class="stat-value danger" id="alert-critical">0</div>
+          </div>
+        </div>
+        <div class="card stat-card warning">
+          <div class="stat-icon warning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Warning</div>
+            <div class="stat-value warning" id="alert-warning">0</div>
+          </div>
+        </div>
+        <div class="card stat-card primary">
+          <div class="stat-icon primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Info</div>
+            <div class="stat-value primary" id="alert-info">0</div>
+          </div>
+        </div>
+        <div class="card stat-card accent">
+          <div class="stat-icon accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Total Events</div>
+            <div class="stat-value accent" id="alert-total">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:var(--space-8);">
+        <!-- Event Timeline Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Timeline Event (Live)
+            </div>
+            <span class="badge badge-success"><span class="dot dot-success"></span> LIVE</span>
+          </div>
+          <div class="card-body" style="height:180px; position:relative;">
+            <canvas id="alert-timeline-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Event Type Distribution -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Distribusi Event Type
+            </div>
+          </div>
+          <div class="card-body" style="height:180px; position:relative;">
+            <canvas id="alert-dist-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Alert Feed -->
+      <div class="card" style="margin-bottom:var(--space-6);">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            Security Alert Feed
+          </div>
+          <div style="display:flex; gap:var(--space-3);">
+            <select id="alert-filter" class="input-field" style="width:auto; min-width:130px;">
+              <option value="">Semua Severity</option>
+              <option value="CRITICAL">Critical</option>
+              <option value="WARNING">Warning</option>
+              <option value="INFO">Info</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div id="alert-feed" style="max-height:500px; overflow-y:auto; padding:var(--space-4) var(--space-6);">
+            <div class="alert-list" id="alert-list">
+              <div style="text-align:center; color:var(--text-muted); padding:var(--space-10);">
+                Memuat security logs...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Security Events legend -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Event Types Reference
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:var(--space-3);">
+            <div class="alert-item info" style="margin-bottom:0;">
+              <div class="alert-icon" style="background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="alert-body">
+                <div class="alert-title">LOGIN / LOGOUT</div>
+                <div class="alert-desc">Autentikasi pengguna</div>
+              </div>
+            </div>
+            <div class="alert-item info" style="margin-bottom:0;">
+              <div class="alert-icon" style="background:rgba(123,47,255,0.1); border:1px solid rgba(123,47,255,0.2);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7b2fff" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778"/></svg>
+              </div>
+              <div class="alert-body">
+                <div class="alert-title">KEY_ROTATION</div>
+                <div class="alert-desc">Pembaruan RSA key pair</div>
+              </div>
+            </div>
+            <div class="alert-item warning" style="margin-bottom:0;">
+              <div class="alert-icon" style="background:rgba(255,184,0,0.1); border:1px solid rgba(255,184,0,0.2);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffb800" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              </div>
+              <div class="alert-body">
+                <div class="alert-title">ANOMALY</div>
+                <div class="alert-desc">Nilai sensor di luar batas normal</div>
+              </div>
+            </div>
+            <div class="alert-item critical" style="margin-bottom:0;">
+              <div class="alert-icon" style="background:rgba(255,59,92,0.1); border:1px solid rgba(255,59,92,0.2);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ff3b5c" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div class="alert-body">
+                <div class="alert-title">INTRUSION / BREACH</div>
+                <div class="alert-desc">Potensi serangan terdeteksi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/crypto.js"></script>
+<script src="js/sensors.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/realtime.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+(async function() {
+  if (!FortressAuth.requireAuth()) return;
+  FortressDashboard.initSidebar();
+  FortressDashboard.initClock();
+
+  document.getElementById('logout-btn').addEventListener('click', () => FortressAuth.logout());
+  document.getElementById('sidebar-user-btn').addEventListener('click', () => FortressAuth.logout());
+
+  // Timeline chart data
+  const timelineData = { labels: [], critical: [], warning: [], info: [] };
+  let timelineChart = null;
+  let distChart = null;
+
+  function initCharts() {
+    const tlCtx = document.getElementById('alert-timeline-chart');
+    timelineChart = new Chart(tlCtx, {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [
+          { label: 'Critical', data: [], borderColor: '#ff3b5c', borderWidth: 2, tension: 0.4, pointRadius: 3, fill: false },
+          { label: 'Warning', data: [], borderColor: '#ffb800', borderWidth: 2, tension: 0.4, pointRadius: 3, fill: false },
+          { label: 'Info', data: [], borderColor: '#00d4ff', borderWidth: 2, tension: 0.4, pointRadius: 3, fill: false },
+        ],
+      },
+      options: {
+        ...FortressDashboard.getChartDefaults(),
+        plugins: {
+          ...FortressDashboard.getChartDefaults().plugins,
+          legend: { display: true, labels: { color: '#8baac4', boxWidth: 12, font: { size: 10 } } },
+        },
+      },
+    });
+
+    const distCtx = document.getElementById('alert-dist-chart');
+    distChart = new Chart(distCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Critical', 'Warning', 'Info'],
+        datasets: [{
+          data: [0, 0, 0],
+          backgroundColor: ['rgba(255,59,92,0.8)', 'rgba(255,184,0,0.8)', 'rgba(0,212,255,0.8)'],
+          borderColor: ['#ff3b5c', '#ffb800', '#00d4ff'],
+          borderWidth: 1,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 400 },
+        plugins: {
+          legend: { display: true, position: 'right', labels: { color: '#8baac4', boxWidth: 12, font: { size: 10 }, padding: 8 } },
+          tooltip: { backgroundColor: 'rgba(8,13,24,0.95)', titleColor: '#e8f4ff', bodyColor: '#8baac4' },
+        },
+      },
+    });
+  }
+
+  const SEVERITY_CFG = {
+    CRITICAL: { badge: 'badge-danger', cls: 'critical', dotColor: 'danger', icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#ff3b5c" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`, bg: 'rgba(255,59,92,0.1)', border: 'rgba(255,59,92,0.2)' },
+    WARNING: { badge: 'badge-warning', cls: 'warning', dotColor: 'warning', icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffb800" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>`, bg: 'rgba(255,184,0,0.1)', border: 'rgba(255,184,0,0.2)' },
+    INFO: { badge: 'badge-info', cls: 'info', dotColor: 'info', icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`, bg: 'rgba(0,212,255,0.1)', border: 'rgba(0,212,255,0.2)' },
+  };
+
+  let logCounts = { CRITICAL: 0, WARNING: 0, INFO: 0, total: 0 };
+  let timelineCounts = []; // per-second: {ts, critical, warning, info}
+
+  function renderAlertItem(log) {
+    const cfg = SEVERITY_CFG[log.severity] || SEVERITY_CFG.INFO;
+    const ts = log.timestamp ? FortressDashboard.formatDateTime(log.timestamp) : '—';
+    return `
+      <div class="alert-item ${cfg.cls}">
+        <div class="alert-icon" style="background:${cfg.bg}; border:1px solid ${cfg.border};">
+          ${cfg.icon}
+        </div>
+        <div class="alert-body">
+          <div class="alert-title">${log.event_type}</div>
+          <div class="alert-desc">${log.details || '—'}</div>
+          <div class="alert-meta">
+            <span>🕐 ${ts}</span>
+            ${log.sensor_id ? `<span>📡 ${log.sensor_id}</span>` : ''}
+            ${log.source_ip ? `<span>🌐 ${log.source_ip}</span>` : ''}
+          </div>
+        </div>
+        <div class="alert-actions">
+          <span class="badge ${cfg.badge}">${log.severity}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  async function loadAlerts() {
+    const filter = document.getElementById('alert-filter').value;
+    let logs;
+    if (filter) logs = await FortressDB.getLogsBySeverity(filter);
+    else logs = await FortressDB.getAllSecurityLogs(100);
+
+    const alertList = document.getElementById('alert-list');
+
+    logCounts = { CRITICAL: 0, WARNING: 0, INFO: 0, total: logs.length };
+    logs.forEach(l => { if (l.severity in logCounts) logCounts[l.severity]++; });
+
+    document.getElementById('alert-critical').textContent = logCounts.CRITICAL;
+    document.getElementById('alert-warning').textContent = logCounts.WARNING;
+    document.getElementById('alert-info').textContent = logCounts.INFO;
+    document.getElementById('alert-total').textContent = logCounts.total;
+    document.getElementById('nav-alert-count').textContent = logCounts.CRITICAL + logCounts.WARNING;
+
+    if (distChart) {
+      distChart.data.datasets[0].data = [logCounts.CRITICAL, logCounts.WARNING, logCounts.INFO];
+      distChart.update();
+    }
+
+    alertList.innerHTML = logs.length ? logs.map(renderAlertItem).join('') : '<div style="text-align:center; color:var(--text-muted); padding:var(--space-8);">Tidak ada log keamanan.</div>';
+  }
+
+  document.getElementById('alert-filter').addEventListener('change', loadAlerts);
+
+  // Simulate attack
+  document.getElementById('btn-sim-attack').addEventListener('click', async () => {
+    const attacks = [
+      { eventType: 'INTRUSION', details: 'Percobaan akses tidak sah dari IP 10.0.0.99 — Paket terenkripsi dicegat!', severity: 'CRITICAL' },
+      { eventType: 'TAMPER_DETECTED', details: 'Integritas hash gagal pada TEMP-001: SHA-256 tidak cocok. Data mungkin dimanipulasi!', severity: 'CRITICAL' },
+      { eventType: 'REPLAY_ATTACK', details: 'Paket duplikat terdeteksi dari NODE-001. Kemungkinan replay attack.', severity: 'WARNING' },
+      { eventType: 'BRUTE_FORCE', details: '3 percobaan dekripsi gagal berturut-turut. IP: 192.168.1.55', severity: 'CRITICAL' },
+    ];
+    const attack = attacks[Math.floor(Math.random() * attacks.length)];
+    await FortressDB.addSecurityLog(attack);
+    await loadAlerts();
+    FortressDashboard.showToast(`⚠ Simulasi: ${attack.eventType} — Sistem mencatat event`, 'error');
+  });
+
+  // Timeline chart updates
+  let timelineSecData = { ts: [], c: [], w: [], i: [] };
+  function updateTimeline(severity) {
+    const ts = new Date().toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    timelineSecData.ts.push(ts);
+    timelineSecData.c.push(severity === 'CRITICAL' ? 1 : 0);
+    timelineSecData.w.push(severity === 'WARNING' ? 1 : 0);
+    timelineSecData.i.push(severity === 'INFO' ? 1 : 0);
+    if (timelineSecData.ts.length > 20) {
+      timelineSecData.ts.shift(); timelineSecData.c.shift(); timelineSecData.w.shift(); timelineSecData.i.shift();
+    }
+    if (timelineChart) {
+      timelineChart.data.labels = timelineSecData.ts;
+      timelineChart.data.datasets[0].data = timelineSecData.c;
+      timelineChart.data.datasets[1].data = timelineSecData.w;
+      timelineChart.data.datasets[2].data = timelineSecData.i;
+      timelineChart.update('none');
+    }
+  }
+
+  // Start
+  await FortressDB.init();
+  initCharts();
+  await loadAlerts();
+
+  FortressRealtime.on('packet', async (packet) => {
+    if (packet.isAnomaly) {
+      const sev = packet.status === 'critical' ? 'CRITICAL' : 'WARNING';
+      updateTimeline(sev);
+      await loadAlerts();
+    } else {
+      updateTimeline('INFO');
+    }
+  });
+
+  await FortressRealtime.start();
+  FortressDashboard.showToast('🔔 Security monitoring aktif', 'info');
+})();
+</script>
+</body>
+</html>
